@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi" class="light-style">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LLA eContract - Hệ thống Ký số tập trung</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-xl align-items-center mb-0 px-4 py-2 sticky-top shadow-sm bg-white">
+        <div class="container-fluid">
+            <div class="d-flex align-items-center">
+                <i class="bx bxs-shield-quarter fs-3 text-primary me-2"></i>
+                <span class="fw-bold fs-5 text-dark">LLA eContract <small class="text-muted fw-light">/ LLA-IDAS
+                        Platform</small></span>
+            </div>
+            <div class="ms-auto">
+                <span class="badge bg-label-info" id="pageIndicator">Trang 1 / 4</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid p-0">
+        <div class="row g-0">
+            <div class="col-lg-9">
+                <div class="pdf-viewer-container" id="scrollParent">
+                    <div class="pdf-page p-5 mb-5" id="page-1" ondrop="drop(event)" ondragover="allowDrop(event)">
+                        <div class="text-end small text-muted">TRANG 1/4</div>
+                        <h2 class="text-center mt-5 text-dark">HỢP ĐỒNG LAO ĐỘNG</h2>
+                        <div class="mt-5 text-dark">
+                            <p><strong>Bên A:</strong> Công ty Cổ phần Công nghệ LLA</p>
+                            <p><strong>Bên B:</strong> Nguyễn Văn An</p>
+                            <p class="mt-4">Nội dung hợp đồng được truy xuất từ hệ thống eOffice thông qua giao thức
+                                mTLS (Step 13-14)...</p>
+                        </div>
+                    </div>
+                    <div class="pdf-page mb-5" id="page-2" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+                    <div class="pdf-page mb-5" id="page-3" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+                    <div class="pdf-page p-5 mb-5" id="page-4" ondrop="drop(event)" ondragover="allowDrop(event)">
+                        <div class="text-end small text-muted">TRANG 4/4</div>
+                        <div class="signature-section d-flex justify-content-between">
+                            <div class="text-center"><strong>ĐẠI DIỆN BÊN A</strong><br><small class="text-muted">(Đã
+                                    xác thực)</small></div>
+                            <div class="text-center" style="margin-right: 80px;"><strong>NGƯỜI LAO ĐỘNG</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 bg-light border-start d-flex flex-column h-100-vh">
+                <div class="p-4 flex-grow-1 overflow-auto">
+                    <h6 class="text-dark mb-4 text-uppercase fw-bold" style="font-size: 12px;">Mẫu chữ ký điện tử</h6>
+
+                    <div id="signatureList">
+                        <div class="sig-item mb-3 text-center bg-white shadow-sm" draggable="true"
+                            ondragstart="drag(event)" id="sig_default">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/7/70/Signature_of_Quang_Trung.png"
+                                alt="Sig">
+                            <div class="mt-2 small text-primary fw-semibold">Chữ ký mặc định</div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-outline-primary btn-sm w-100 py-2" data-bs-toggle="modal"
+                        data-bs-target="#createSigModal">
+                        <i class="bx bx-plus me-1"></i> Tạo chữ ký mới
+                    </button>
+                </div>
+
+                <div class="p-4 bg-white border-top shadow-lg">
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="policyCheck">
+                        <label class="form-check-label small text-muted" for="policyCheck">
+                            Tôi xác nhận đã kiểm tra nội dung tài liệu và đồng ý với các <a href="#"
+                                class="text-decoration-none">quy định ký số</a>.
+                        </label>
+                    </div>
+                    <button class="btn btn-primary btn-lg w-100 py-3 fw-bold" id="btnFinalize" disabled
+                        data-bs-toggle="modal" data-bs-target="#otpModal">
+                        KÝ SỐ TÀI LIỆU
+                    </button>
+                    <div class="text-center mt-2">
+                        <small class="text-muted" style="font-size: 10px;">Powered by LLA-IDAS Security</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="createSigModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Cấu hình chữ ký điện tử</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="mb-4 text-center">
+                        <div class="upload-zone py-4 border rounded bg-light"
+                            onclick="document.getElementById('sigUploadInput').click()">
+                            <i class="bx bx-cloud-upload fs-1 text-primary"></i>
+                            <p class="mb-0 small text-muted">Tải lên ảnh chữ ký (PNG/JPG)</p>
+                            <input type="file" id="sigUploadInput" hidden accept="image/*">
+                        </div>
+                        <img id="sigPreview" class="img-fluid rounded border mt-3 d-none" style="max-height: 80px;">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Mật khẩu xác nhận</label>
+                        <input type="password" class="form-control" id="sigPassword"
+                            placeholder="Nhập mật khẩu để mã hóa">
+                    </div>
+                    <button class="btn btn-primary w-100 py-2" onclick="processNewSignature()">XÁC NHẬN TẠO MẪU</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="otpModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content p-4 text-center">
+                <h5 class="fw-bold">Xác thực OTP</h5>
+                <p class="small text-muted mb-4">Nhập mã OTP (Step 8b) để bắt đầu quy trình băm tài liệu.</p>
+                <div class="d-flex gap-2 justify-content-center mb-4">
+                    <input type="text" class="form-control text-center otp-input shadow-none" maxlength="1">
+                    <input type="text" class="form-control text-center otp-input shadow-none" maxlength="1">
+                    <input type="text" class="form-control text-center otp-input shadow-none" maxlength="1">
+                    <input type="text" class="form-control text-center otp-input shadow-none" maxlength="1">
+                </div>
+                <button class="btn btn-primary w-100 py-2 fw-bold" id="confirmSignBtn" onclick="handleSigning()">XÁC
+                    NHẬN KÝ</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
